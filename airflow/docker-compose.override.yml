@@ -1,0 +1,8 @@
+services:
+  scheduler:
+    volumes:
+      # The ML project (the folder above airflow/) inside the container
+      - ..:/usr/local/airflow/project
+    extra_hosts:
+      # Lets the container reach MLflow on your laptop (needed on Linux)
+      - "host.docker.internal:host-gateway"
